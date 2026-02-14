@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bogenschütze - Zielscheiben Jagd</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        #gameCanvas {
+            border: 2px solid #e94560;
+            border-radius: 8px;
+            cursor: crosshair;
+            box-shadow: 0 0 40px rgba(233, 69, 96, 0.3);
+        }
+        #ui-overlay {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 30px;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .ui-box {
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(233,69,96,0.4);
+            border-radius: 12px;
+            padding: 8px 20px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .ui-box span { color: #e94560; }
+        #startScreen, #gameOverScreen {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 20;
+            color: #fff;
+        }
+        #gameOverScreen { display: none; }
+        h1 {
+            font-size: 52px;
+            color: #e94560;
+            text-shadow: 0 0 30px rgba(233,69,96,0.5);
+            margin-bottom: 10px;
+        }
+        h2 {
+            font-size: 28px;
+            color: #e94560;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 18px;
+            color: #aaa;
+            margin-bottom: 40px;
+        }
+        .btn {
+            background: linear-gradient(135deg, #e94560, #c0392b);
+            border: none;
+            color: #fff;
+            padding: 15px 50px;
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            pointer-events: all;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(233,69,96,0.6);
+        }
+        #finalScore {
+            font-size: 64px;
+            color: #e94560;
+            font-weight: 800;
+        }
+        .combo-display {
+            position: absolute;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+            color: #ffd700;
+            font-weight: 800;
+            z-index: 10;
+            pointer-events: none;
+            text-shadow: 0 0 20px rgba(255,215,0,0.6);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .combo-display.active { opacity: 1; }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="ui-overlay">
+        <div class="ui-box">PUNKTE: <span id="scoreDisplay">0</span></div>
+        <div class="ui-box">ZEIT: <span id="timeDisplay">60</span></div>
+        <div class="ui-box">TREFFER: <span id="comboDisplay">0</span></div>
+    </div>
+
+    <div class="combo-display" id="comboPopup"></div>
+
+    <div id="startScreen">
+        <h1>BOGENSCHÜTZE</h1>
+        <p class="subtitle">Triff die fliegenden Zielscheiben!</p>
+        <p class="subtitle" style="margin-bottom:20px; color:#ccc; font-size:14px;">Klicke um zu schießen &bull; Triff die Mitte für Bonuspunkte</p>
+        <button class="btn" id="startBtn">SPIELEN</button>
+    </div>
+
+    <div id="gameOverScreen">
+        <h2>SPIEL VORBEI</h2>
+        <div id="finalScore">0</div>
+        <p class="subtitle">Punkte</p>
+        <p class="subtitle" id="statsLine"></p>
+        <button class="btn" id="restartBtn">NOCHMAL</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
